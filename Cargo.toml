@@ -12,6 +12,7 @@ aide = { version = "0.15.0", features = [
 ] }
 anyhow = "1.0.75"
 axum = { version = "0.8.4", features = ["tokio"] }
+blake3 = "1.8.2"
 chrono = { version = "0.4.27", features = ["serde"] }
 clap = { version = "4.4.1", features = ["derive"] }
 clickhouse = { version = "0.13.0", default-features = false, features = [
@@ -27,12 +28,14 @@ indexmap = "2.2.6"
 lazy_static = "1.4.0"
 mimalloc = { version = "0.1.38", default-features = false }
 mime_guess = "2.0.4"
-prometheus = "0.13.3"
+prometheus = "0.14"
 rand = "0.9.0"
 rayon = "1.7.0"
 reqwest = { version = "0.12.4", features = [
+    "json",
     "rustls-tls",
 ], default-features = false }
+rustls = { version = "0.23", default-features = false, features = ["ring"] }
 rust-embed = { version = "8.0.0", features = ["interpolate-folder-path"] }
 schemars = { version = "0.9", features = ["chrono04"] }
 serde = { version = "1.0.188", features = ["derive"] }
@@ -49,7 +52,7 @@ tower-http = { version = "0.6.1", features = [
 ] }
 tracing = "0.1.37"
 tracing-subscriber = { version = "0.3.17", features = ["env-filter"] }
-twitch-irc = { version = "5.0.1", default-features = false, features = [
+twitch-irc = { version = "6.1.2", default-features = false, features = [
     "metrics-collection",
     "transport-tcp-rustls-webpki-roots",
 ] }
@@ -61,7 +64,8 @@ twitch_api = { version = "0.7.0", features = [
 ] }
 tmi = { version = "0.7.0", default-features = false, features = ["simd"] }
 axum-prometheus = "0.8.0"
-metrics-prometheus = "0.8.0"
+metrics-prometheus = "0.11.2"
+moka = { version = "0.12.14", features = ["sync"] }
 axum-extra = { version = "0.10.0", features = ["typed-header"] }
 bitflags = { version = "2.5.0", features = ["serde"] }
 
