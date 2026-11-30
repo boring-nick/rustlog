@@ -278,11 +278,7 @@ pub async fn search_user_logs(
     params: LogsParams,
 ) -> Result<LogsStream> {
     let buffer_response = FlushBufferResponse::empty(params);
-
-    let suffix = if params.reverse { "DESC" } else { "ASC" };
-
-    let mut query = format!("SELECT * FROM message_structured WHERE channel_id = ? AND user_id = ? AND positionCaseInsensitive(text, ?) != 0 ORDER BY timestamp {suffix}");
-    apply_limit_offset(&mut query, &buffer_response);
+    let query = build_search_user_logs_query(search, &buffer_response);
 
     let cursor = db
         .query(&query)
@@ -415,11 +411,73 @@ pub async fn get_user_name_history(db: &Client, user_id: &str) -> Result<Vec<Pre
     Ok(names)
 }
 
+fn build_search_user_logs_query(search: &str, buffer_response: &FlushBufferResponse) -> String {
+    let suffix = if buffer_response.params.reverse {
+        "DESC"
+    } else {
+        "ASC"
+    };
+    let position_fn = if search.is_ascii() {
+        "positionCaseInsensitive"
+    } else {
+        "positionCaseInsensitiveUTF8"
+    };
+
+    let mut query = format!(
+        "SELECT * FROM message_structured WHERE channel_id = ? AND user_id = ? AND {position_fn}(text, ?) != 0 ORDER BY timestamp {suffix}"
+    );
+    apply_limit_offset(&mut query, buffer_response);
+    query
+}
+
 fn apply_limit_offset(query: &mut String, buffer_response: &FlushBufferResponse) {
     if let Some(limit) = buffer_response.normalized_limit() {
         *query = format!("{query} LIMIT {limit}");
     }
     if let Some(offset) = buffer_response.normalized_offset() {
         *query = format!("{query} OFFSET {offset}");
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::build_search_user_logs_query;
+    use crate::{logs::stream::FlushBufferResponse, web::schema::LogsParams};
+    use pretty_assertions::assert_eq;
+
+    fn default_params() -> LogsParams {
+        LogsParams {
+            json: false,
+            json_basic: false,
+            raw: false,
+            reverse: false,
+            ndjson: false,
+            limit: None,
+            offset: None,
+        }
+    }
+
+    #[test]
+    fn search_query_uses_ascii_case_insensitive_for_ascii_needle() {
+        let buffer = FlushBufferResponse::empty(default_params());
+        assert_eq!(
+            build_search_user_logs_query("wifi", &buffer),
+            "SELECT * FROM message_structured WHERE channel_id = ? AND user_id = ? AND positionCaseInsensitive(text, ?) != 0 ORDER BY timestamp ASC"
+        );
+    }
+
+    #[test]
+    fn search_query_uses_utf8_case_insensitive_for_non_ascii_needle() {
+        let params = LogsParams {
+            reverse: true,
+            limit: Some(500),
+            offset: Some(100),
+            ..default_params()
+        };
+        let buffer = FlushBufferResponse::empty(params);
+        assert_eq!(
+            build_search_user_logs_query("вайфай", &buffer),
+            "SELECT * FROM message_structured WHERE channel_id = ? AND user_id = ? AND positionCaseInsensitiveUTF8(text, ?) != 0 ORDER BY timestamp DESC LIMIT 500 OFFSET 100"
+        );
     }
 }
