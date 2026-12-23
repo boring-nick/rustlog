@@ -95,6 +95,12 @@ impl LogsParams {
             LogsResponseType::Text
         }
     }
+
+    /// Lowers the limit to `max`, also when none was given.
+    pub fn with_max_limit(mut self, max: u64) -> Self {
+        self.limit = Some(self.limit.map_or(max, |limit| limit.min(max)));
+        self
+    }
 }
 
 fn deserialize_bool_param<'de, D>(deserializer: D) -> Result<bool, D::Error>

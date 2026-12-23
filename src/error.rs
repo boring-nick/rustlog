@@ -24,6 +24,8 @@ pub enum Error {
     ChannelOptedOut,
     #[error("The requested user has opted out of being logged")]
     UserOptedOut,
+    #[error("{0}")]
+    Unauthorized(&'static str),
     #[error("Not found")]
     NotFound,
 }
@@ -38,6 +40,7 @@ impl IntoResponse for Error {
             }
             Error::ParseInt(_) | Error::InvalidParam(_) => StatusCode::BAD_REQUEST,
             Error::ChannelOptedOut | Error::UserOptedOut => StatusCode::FORBIDDEN,
+            Error::Unauthorized(_) => StatusCode::UNAUTHORIZED,
             Error::NotFound => StatusCode::NOT_FOUND,
         };
 

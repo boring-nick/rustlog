@@ -62,7 +62,7 @@ pub async fn get_channel_logs(
         ChannelIdType::Id => channel.clone(),
     };
 
-    if let Some(range) = range_params.range() {
+    if let Some(range) = range_params.logs_range()? {
         let logs = get_channel_logs_inner(&app, &channel_id, logs_params, range).await?;
         Ok(logs.into_response())
     } else {
@@ -194,7 +194,7 @@ pub async fn get_user_logs(
 
     app.check_opted_out(&channel_id, Some(&user_id))?;
 
-    if let Some(range) = range_params.range() {
+    if let Some(range) = range_params.logs_range()? {
         let logs = get_user_logs_inner(&app, &channel_id, &user_id, logs_params, range).await?;
         Ok(logs.into_response())
     } else {
@@ -343,6 +343,8 @@ pub async fn random_user_line(
     Ok((no_cache_header(), logs))
 }
 
+const MAX_SEARCH_RESULTS: u64 = 1_000;
+
 pub async fn search_user_logs(
     app: State<App>,
     Path(user_params): Path<UserLogPathParams>,
@@ -352,6 +354,9 @@ pub async fn search_user_logs(
     let (channel_id, user_id) = resolve_user_params(&user_params, &app).await?;
 
     app.check_opted_out(&channel_id, Some(&user_id))?;
+
+    // Searches have no date range, so a common letter would return nearly everything
+    let logs_params = logs_params.with_max_limit(MAX_SEARCH_RESULTS);
 
     let stream = db::search_user_logs(
         &app.db,

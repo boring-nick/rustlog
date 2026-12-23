@@ -6,6 +6,7 @@ edition = "2021"
 [dependencies]
 aide = { version = "0.15.0", features = [
     "axum",
+    "axum-extra-headers",
     "axum-json",
     "axum-query",
     "scalar",
@@ -40,7 +41,7 @@ serde_json = { version = "1.0.105", features = ["preserve_order"] }
 serde_repr = "0.1.16"
 strum = { version = "0.26.2", features = ["derive"] }
 thiserror = "1.0.47"
-tokio = { version = "1.32.0", features = ["sync", "signal", "rt-multi-thread"] }
+tokio = { version = "1.32.0", features = ["sync", "signal", "rt-multi-thread", "time"] }
 tower-http = { version = "0.6.1", features = [
     "trace",
     "cors",
@@ -64,6 +65,7 @@ axum-prometheus = "0.8.0"
 metrics-prometheus = "0.8.0"
 axum-extra = { version = "0.10.0", features = ["typed-header"] }
 bitflags = { version = "2.5.0", features = ["serde"] }
+redis = { version = "0.32.7", default-features = false, features = ["tokio-comp", "connection-manager", "script"] }
 
 [dev-dependencies]
 pretty_assertions = "1.4.0"

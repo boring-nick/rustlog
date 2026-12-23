@@ -1,4 +1,0 @@
-[submodule "web"]
-	path = web
-	url = https://github.com/boring-nick/justlog
-	branch = frontend-only-new

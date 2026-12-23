@@ -1,7 +1,9 @@
 # Rustlog
 
 ## Description
-Rustlog is a Twitch logging service based on [justlog](https://github.com/gempir/justlog). It provides the same web UI and API, but it utilizes [Clickhouse](https://clickhouse.com) for storage instead of text files.
+Rustlog is a Twitch logging service based on [justlog](https://github.com/gempir/justlog). It provides the same API, but it utilizes [Clickhouse](https://clickhouse.com) for storage instead of text files.
+
+The web page in [web](./web) only lets people opt out of being logged, it doesn't show any logs.
 
 
 ## Installation
@@ -25,7 +27,7 @@ services:
     restart: unless-stopped
         
   rustlog:
-    image: ghcr.io/boring-nick/rustlog:master
+    image: ghcr.io/ryanpotat/rustlog:master
     container_name: rustlog
     ports:
       - 8025:8025 
@@ -52,18 +54,13 @@ services:
 
 Requirements:
 - rust
-- yarn
 - docker with docker-compose (optional, will need to set up Clickhouse manually without it)
 
 Steps:
 
-0. Clone the repository (make sure to include submodules!):
+0. Clone the repository:
 ```
-git clone --recursive https://github.com/boring-nick/rustlog
-```
-If you already cloned the repo without `--recursive`, you can initialize submodules with:
-```
-git submodule update --init --recursive
+git clone https://github.com/RyanPotat/rustlog
 ```
 
 1. Set up the database (Clickhouse):
@@ -78,14 +75,7 @@ Alternatively, you can install Clickhouse manually using the [official guide](ht
 
 Copy `config.dist.json` to `config.json` and configure your database and twitch credentials. If you installed Clickhouse with Docker, the default database configuration works.
 
-3. Build the frontend:
-```
-cd web
-yarn install
-yarn build
-cd ..
-```
-4. Build and run rustlog:
+3. Build and run rustlog:
 ```
 cargo run
 ```

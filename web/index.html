@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" style="background: black">
+  <head>
+    <meta charset="utf-8" />
+    <title>Chat logs opt out | PotatBotat</title>
+    <link rel="icon" type="image/webp" href="/assets/tato-smirk-64.webp" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="Opt out of having your Twitch messages logged." />
+
+    <link rel="preload" as="image" type="image/webp" href="/assets/Home-1280.webp" media="(max-width: 1280px)" />
+    <link rel="preload" as="image" type="image/webp" href="/assets/Home.webp" media="(min-width: 1281px)" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script type="module" src="/assets/optout.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="https://potat.app/" class="brand" aria-label="PotatBotat website">
+          <img src="/assets/tato-smirk-64.webp" alt="" width="28" height="28" />
+          <span>PotatBotat</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel intro">
+        <h1 class="paint">Opt out of chat logs</h1>
+        <p>
+          Your messages stop being logged in every channel, and nobody can look up your logs or your channel's logs
+          here.
+        </p>
+        <p class="note">You can't undo this yourself.</p>
+      </section>
+
+      <noscript><p class="panel notice error">Opting out needs JavaScript, please turn it on.</p></noscript>
+
+      <div class="options">
+        <section class="panel option" aria-labelledby="twitch-title">
+          <h2 id="twitch-title">Sign in with Twitch</h2>
+
+          <div id="signed-out" class="step">
+            <p>This only shows us which account is yours. It asks for no permissions.</p>
+            <button id="sign-in" class="button twitch" type="button">
+              <img src="/assets/Twitch-icon-white.png" alt="" class="icon" /> Sign in with Twitch
+            </button>
+          </div>
+
+          <div id="signed-in" class="step" hidden>
+            <p>Signed in as <strong id="login"></strong></p>
+            <button id="confirm" class="button danger" type="button">Opt out for good</button>
+            <button id="switch-account" class="link" type="button">Use another account</button>
+          </div>
+
+          <div id="done" class="step" hidden>
+            <p class="success"><strong id="done-login"></strong> is opted out.</p>
+            <p>You can close this page.</p>
+          </div>
+
+          <p id="twitch-notice" class="notice" role="status"></p>
+        </section>
+
+        <section class="panel option" aria-labelledby="chat-title">
+          <h2 id="chat-title">Type it in chat</h2>
+
+          <div id="chat-start" class="step">
+            <p>Get a code, then send it in any Twitch chat that is being logged.</p>
+            <button id="get-code" class="button" type="button">Get a code</button>
+          </div>
+
+          <div id="chat-code" class="step" hidden>
+            <p>Send this from the account you want to opt out:</p>
+            <div class="command">
+              <code id="command"></code>
+              <button id="copy" type="button">Copy</button>
+            </div>
+            <p class="note">
+              Works for another <span id="seconds">60</span> seconds. The bot won't reply in chat.
+            </p>
+          </div>
+
+          <p id="chat-notice" class="notice" role="status"></p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,262 @@
+/* Colors, panels and header follow potat.app (potat-site-v2: src/app.css and the site layout) */
+
+:root {
+  font-family: Inter, system-ui, Avenir, 'Segoe UI', Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: white;
+  background-color: #000;
+  -webkit-font-smoothing: antialiased;
+
+  --panel-border: rgba(255, 255, 255, 0.05);
+  --panel-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --panel-bg: linear-gradient(135deg, rgba(42, 42, 42, 0.85) 0%, rgba(31, 31, 31, 0.95) 100%);
+  --button-outline: -1px -1px 0 #333, 1px -1px 0 #333, -1px 1px 0 #333, 1px 1px 0 #333;
+  --nav-height: 56px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #000 url('/assets/Home.webp') center / cover fixed no-repeat;
+}
+
+@media (max-width: 1280px) {
+  body {
+    background-image: url('/assets/Home-1280.webp');
+  }
+}
+
+/* Header */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: var(--nav-height);
+  background:
+    linear-gradient(rgba(16, 16, 16, 0.72), rgba(16, 16, 16, 0.72)),
+    url('/assets/home-blur.webp') center / cover fixed no-repeat #101010;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.header-inner {
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 6px 4px 2px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.brand:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Page */
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 40px 16px;
+  display: grid;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 15px;
+  box-shadow: var(--panel-shadow);
+  padding: 24px;
+}
+
+.intro {
+  text-align: center;
+}
+
+.intro p {
+  max-width: 56ch;
+  margin: 12px auto 0;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(28px, 6vw, 42px);
+  line-height: 1.2;
+}
+
+.paint {
+  background: url('/assets/paint.webp') center / 100% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(#9d31a5 0 0 0.1px);
+}
+
+h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+p {
+  margin: 0;
+}
+
+.note {
+  font-size: 14px;
+  color: #bebebe;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 20px;
+}
+
+.option,
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.step {
+  width: 100%;
+}
+
+/* Controls */
+
+button {
+  font: inherit;
+  color: #fff;
+  cursor: pointer;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-color: #4caf50;
+  font-size: 17px;
+  font-weight: 500;
+  text-shadow: var(--button-outline);
+  transition: border-color 0.25s;
+}
+
+.button:hover {
+  border-color: #fdfdfd;
+}
+
+.button.twitch {
+  background-color: #9146ff;
+}
+
+.button.danger {
+  background-color: #ec2f2f;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #bebebe;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+.command {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 6px 6px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.command code {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+
+.command button {
+  min-width: 76px;
+  min-height: 34px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.command button:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.success {
+  color: #7ee787;
+}
+
+.notice:empty {
+  display: none;
+}
+
+.notice.error {
+  font-size: 14px;
+  color: #fca5a5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}

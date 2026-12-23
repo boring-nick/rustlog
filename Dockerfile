@@ -1,9 +1,3 @@
-FROM --platform=$BUILDPLATFORM node:18-alpine as frontend
-WORKDIR /src/web
-COPY web .
-RUN yarn install --ignore-optional
-RUN yarn build
-
 FROM --platform=$BUILDPLATFORM rust:1.98-trixie AS chef
 USER root
 ENV CARGO_PROFILE_RELEASE_LTO=true
@@ -30,7 +24,6 @@ RUN rustup target add "$(cat /target.txt)"
 COPY --from=planner /app/recipe.json recipe.json
 RUN RUSTFLAGS="$(cat /flags.txt)" cargo chef cook --target "$(cat /target.txt)" --release --recipe-path recipe.json
 COPY . .
-COPY --from=frontend /src/web web/
 RUN RUSTFLAGS="$(cat /flags.txt)" cargo build --target "$(cat /target.txt)" --release
 RUN mv "./target/$(cat /target.txt)/release" "/output"
 
